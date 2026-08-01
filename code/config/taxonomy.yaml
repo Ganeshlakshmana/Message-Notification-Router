@@ -1,0 +1,26 @@
+# Allowed output values for output.csv, per problem_statement.md "Allowed values".
+# Source of truth for validation — routing logic is not implemented here.
+
+actions:
+  - notify   # interrupt the user now
+  - digest   # safe but low priority; show later
+  - mute     # repetitive, unwanted, low-value, suspicious, scam-like, or unsafe
+
+message_types:
+  - personal
+  - urgent
+  - event
+  - payment
+  - business_update
+  - promotion
+  - greeting
+  - forward
+  - spam
+  - scam
+  - unknown
+
+evidence_message_ids:
+  # References must be message_history.csv IDs (message_XXXX namespace),
+  # never messages.csv IDs (msg_XXX). See code/docs/DATA_CONTRACT.md §2.
+  none_literal: "none"
+  separator: ";"
