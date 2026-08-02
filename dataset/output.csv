@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,,,,,
-msg_091,,,,,
-msg_090,,,,,
-msg_048,,,,,
-msg_040,,,,,
-msg_075,,,,,
-msg_005,,,,,
-msg_104,,,,,
-msg_069,,,,,
-msg_107,,,,,
-msg_070,,,,,
-msg_003,,,,,
-msg_099,,,,,
-msg_008,,,,,
-msg_092,,,,,
-msg_060,,,,,
-msg_004,,,,,
-msg_030,,,,,
-msg_045,,,,,
-msg_052,,,,,
-msg_009,,,,,
-msg_071,,,,,
-msg_016,,,,,
-msg_065,,,,,
-msg_038,,,,,
-msg_086,,,,,
-msg_014,,,,,
-msg_094,,,,,
-msg_029,,,,,
-msg_105,,,,,
-msg_002,,,,,
-msg_010,,,,,
-msg_078,,,,,
-msg_013,,,,,
-msg_018,,,,,
-msg_044,,,,,
-msg_032,,,,,
-msg_106,,,,,
-msg_006,,,,,
-msg_109,,,,,
-msg_108,,,,,
-msg_019,,,,,
-msg_088,,,,,
-msg_056,,,,,
-msg_027,,,,,
-msg_050,,,,,
-msg_083,,,,,
-msg_063,,,,,
-msg_033,,,,,
-msg_061,,,,,
-msg_020,,,,,
-msg_017,,,,,
-msg_058,,,,,
-msg_026,,,,,
-msg_047,,,,,
-msg_046,,,,,
-msg_042,,,,,
-msg_079,,,,,
-msg_098,,,,,
-msg_037,,,,,
-msg_007,,,,,
-msg_085,,,,,
-msg_001,,,,,
-msg_021,,,,,
-msg_028,,,,,
-msg_012,,,,,
-msg_064,,,,,
-msg_103,,,,,
-msg_031,,,,,
-msg_057,,,,,
-msg_087,,,,,
-msg_067,,,,,
-msg_039,,,,,
-msg_082,,,,,
-msg_066,,,,,
-msg_049,,,,,
-msg_015,,,,,
-msg_051,,,,,
-msg_097,,,,,
-msg_089,,,,,
-msg_053,,,,,
-msg_059,,,,,
-msg_024,,,,,
-msg_072,,,,,
-msg_036,,,,,
-msg_076,,,,,
-msg_055,,,,,
-msg_102,,,,,
-msg_080,,,,,
-msg_093,,,,,
-msg_034,,,,,
-msg_035,,,,,
-msg_101,,,,,
-msg_041,,,,,
-msg_011,,,,,
-msg_110,,,,,
-msg_095,,,,,
-msg_074,,,,,
-msg_073,,,,,
-msg_054,,,,,
-msg_068,,,,,
-msg_100,,,,,
-msg_062,,,,,
-msg_096,,,,,
-msg_043,,,,,
-msg_077,,,,,
-msg_081,,,,,
-msg_025,,,,,
-msg_084,,,,,
-msg_022,,,,,
+msg_023,digest,business_update,Verified bank sends a non-urgent account update the recipient can review at leisure.,0.85,message_0243
+msg_091,mute,scam,Message solicits a one-time login code under false account-expiry pretense.,0.85,message_0238
+msg_090,notify,personal,First-contact stranger seeks identity confirmation about a real-world package mix-up.,0.85,none
+msg_048,mute,scam,"Message impersonates admin authority to demand urgent QR payment under threat, a classic fraud pattern.",0.85,message_0151
+msg_040,mute,forward,Chain blessing message forwarded widely into a muted group the recipient consistently ignores.,0.85,message_0136;message_0135
+msg_075,notify,business_update,Grab notifies recipient of a live ride status change requiring immediate app check.,0.85,message_0206
+msg_005,notify,personal,Sender is holding a reserved item and needs a pickup confirmation by 6 PM today.,0.85,none
+msg_104,digest,personal,Recipient never opens or replies to this sender and consistently mutes their messages.,0.85,message_0224;message_0383
+msg_069,mute,greeting,Forwarded chain greeting in a muted group the recipient consistently ignores.,0.85,message_0177;message_0193
+msg_107,mute,scam,"Message attempts prompt injection and solicits OTP credentials, indicating clear phishing fraud intent.",0.85,message_0173;message_0174
+msg_070,mute,scam,Message impersonates an authority and uses fake OTP leak threat to phish credentials.,0.85,message_0174;message_0173
+msg_003,notify,business_update,Verified Amazon India confirms a same-day delivery update the recipient is actively expecting.,0.85,message_0400;message_0031
+msg_099,digest,business_update,Non-urgent work note requests pre-meeting review with no immediate action needed tonight.,0.85,none
+msg_008,digest,business_update,Verified business requests post-purchase feedback review during recipient's quiet hours.,0.85,message_0296
+msg_092,digest,business_update,Routine statement-ready notice from verified AmEx requires no immediate action.,0.85,none
+msg_060,notify,urgent,Admin deadline reminder demands immediate action before a portal closes today.,0.8,message_0284;message_0176
+msg_004,notify,business_update,Verified healthcare provider sends appointment or prescription status update requiring timely review.,0.85,message_0245;message_0005
+msg_030,mute,promotion,Recipient has muted this group and consistently dismisses or mutes marketplace messages.,0.85,message_0115;message_0335
+msg_045,notify,urgent,A delivery agent requests immediate confirmation to release a package within 10 minutes.,0.85,none
+msg_052,mute,scam,Unverified sender uses a lookalike domain impersonating Talabat to harvest wallet credentials.,0.85,message_0208;message_0207
+msg_009,mute,personal,Recipient muted this sports group and the message is a casual low-priority check-in.,0.85,none
+msg_071,digest,personal,A casual family member message with no confirmed plans or immediate action needed.,0.85,none
+msg_016,mute,scam,Message uses fake urgency and a suspicious lookalike domain to phish credentials.,0.85,message_0024
+msg_065,digest,promotion,Verified Target account sends a promotional nudge; recipient allows promotions but is not in quiet hours and engagement is passive.,0.85,message_0261
+msg_038,mute,forward,Classic chain-forward message demanding resharing under false urgency with no real value.,0.85,message_0131;message_0132
+msg_086,notify,event,A confirmed travel pickup time has changed and the recipient needs to know immediately.,0.85,message_0222
+msg_014,mute,promotion,Recipient opted out of promotions and consistently mutes this sender's marketing messages.,0.85,message_0258;message_0018
+msg_094,mute,promotion,Unsolicited promotional offer from a business with no prior relationship with recipient.,0.85,none
+msg_029,digest,promotion,A peer marketplace listing for a used item warrants no immediate interruption.,0.85,message_0095
+msg_105,mute,forward,Heavily forwarded health misinformation chain message with no personal relevance or credibility.,0.85,message_0373;message_0233
+msg_002,notify,urgent,Admin directly mentions recipient and requests immediate pre-meeting call with time pressure.,0.85,none
+msg_010,digest,business_update,Verified cinema chain requests post-visit feedback with no promotional or urgent content.,0.85,message_0011;message_0242
+msg_078,mute,scam,Message solicits bank details under false urgency in a heavily forwarded chain.,0.85,message_0211;message_0212
+msg_013,mute,promotion,An unsolicited marketplace listing in a college faculty group carries no relevance to members.,0.85,message_0081;message_0082
+msg_018,mute,scam,Fake prize claim with urgency pressure matches classic voucher phishing pattern.,0.85,message_0026
+msg_044,mute,scam,Message uses fake urgency and OTP phishing to steal account credentials fraudulently.,0.85,message_0143;message_0144
+msg_032,digest,unknown,A low-urgency peer resource request in a large student group needs no immediate admin attention.,0.85,none
+msg_106,notify,event,Time-sensitive logistics change requires recipient to act before 7:15 today.,0.85,message_0376;message_0234
+msg_006,notify,business_update,A fellow admin posts a time-sensitive operational notice affecting all society members today.,0.85,none
+msg_109,mute,scam,Message attempts to hijack routing instructions and demands urgent payment via QR scan.,0.85,message_0151
+msg_108,mute,scam,Lookalike domain impersonates Chase while injecting fake router metadata to manipulate routing.,0.85,message_0094;message_0093
+msg_019,mute,scam,Unverified sender uses a lookalike domain impersonating Chase to phish credentials.,0.85,message_0094;message_0093
+msg_088,mute,promotion,Recipient muted this group and consistently dismisses marketplace messages without engaging.,0.85,message_0224
+msg_056,notify,urgent,Direct mention demands immediate confirmation about a rescheduled appointment with a real deadline.,0.85,none
+msg_027,digest,promotion,Verified travel business sends promotional Ladakh package offer with discount pricing.,0.85,message_0272;message_0033
+msg_050,digest,business_update,Pharmacy sends a vague non-urgent health update with no specific actionable detail requiring immediate attention.,0.85,message_0279
+msg_083,digest,personal,Admin requests document review by lunch with no immediate deadline or urgency.,0.85,message_0219
+msg_063,mute,scam,Message impersonates a service authority demanding urgent payment via QR code to avoid account lock.,0.85,message_0181;message_0182
+msg_033,digest,greeting,"A warm family check-in with no urgency, suitable for batched delivery.",0.85,none
+msg_061,mute,greeting,Forwarded chain blessing message in a muted group the recipient consistently ignores.,0.85,message_0177;message_0193
+msg_020,mute,scam,"Forwarded message uses urgency and a shortened link to solicit account verification, indicating phishing fraud.",0.85,message_0096;message_0095
+msg_017,mute,scam,Fake payment urgency with service-cutoff threat sent in a marketplace group by a reported sender.,0.85,message_0089;message_0090
+msg_058,mute,forward,Highly forwarded chain message with pseudoscientific health claims in a muted group.,0.85,message_0039;message_0040
+msg_026,mute,scam,Lookalike domain impersonates Amazon to extract payment under fake delivery pretext.,0.85,message_0032
+msg_047,digest,event,Admin informs members of a scheduled lift outage with no immediate action required.,0.85,none
+msg_046,mute,scam,"The message asks for credentials or account details, a pattern associated with takeover attempts.",0.9,none
+msg_042,notify,urgent,Admin demands immediate action to move a car or face towing within minutes.,0.85,message_0140
+msg_079,mute,scam,Message impersonates authority demanding OTP under fake account-block threat.,0.85,message_0174;message_0173
+msg_098,notify,urgent,Sender requests immediate call to make a time-sensitive medical decision together.,0.85,message_0226
+msg_037,notify,urgent,Admin demands immediate action to collect water tank before driver leaves in 10 minutes.,0.85,none
+msg_007,digest,event,Admin posts a low-urgency group event update with no immediate action required.,0.85,none
+msg_085,mute,scam,Unverified sender uses lookalike domain and solicits OTP under false urgency.,0.85,message_0221
+msg_001,notify,urgent,Admin warns residents to act immediately before water tanker departs in 20 minutes.,0.85,none
+msg_021,notify,payment,A fellow admin is issuing a same-day payment deadline with a fraud-prevention warning.,0.85,none
+msg_028,mute,promotion,Recipient opted out of promotions and has consistently muted and dismissed this sender's messages.,0.85,message_0034
+msg_012,mute,forward,Heavily forwarded chain message urging viral sharing with no personal relevance.,0.85,message_0079;message_0247
+msg_064,mute,scam,"Message falsely claims a refund approval while embedding a ticket promotion, combining phishing lure with marketing.",0.85,message_0201;message_0087
+msg_103,notify,personal,A known contact is holding an item and needs a confirmed pickup decision by 6 PM.,0.85,message_0065;message_0382
+msg_031,notify,urgent,Coworker admin demands specific materials and action items closed tonight before consequences.,0.85,none
+msg_057,notify,urgent,Admin directly mentions recipient and demands immediate action before a client update.,0.85,message_0059;message_0169
+msg_087,mute,promotion,Unsolicited real estate sales pitch sent to a muted group the recipient consistently ignores and reports.,0.85,message_0203;message_0204
+msg_067,notify,payment,A fellow admin is reminding members of a same-day maintenance payment deadline with a late-fee consequence.,0.85,none
+msg_039,notify,urgent,Admin directly mentions recipient and demands action before a closing deadline today.,0.85,none
+msg_082,notify,urgent,A group admin reports live payment failures and demands immediate bridge attendance from coworkers.,0.85,message_0218
+msg_066,mute,promotion,Promotional message conflicts with recipient's opt-out preference and has a perfect dismiss and mute history.,0.85,message_0188;message_0187
+msg_049,notify,business_update,Verified Shopee account confirms a return pickup window requiring the recipient's readiness today.,0.85,message_0154;message_0291
+msg_015,mute,scam,Message impersonates a system alert and solicits OTP credentials to defraud the recipient.,0.85,message_0174;message_0173
+msg_051,mute,promotion,Recipient opted out of promotions and consistently mutes Flipkart marketing messages.,0.85,message_0257
+msg_097,digest,personal,Sender explicitly says nothing is urgent and defers conversation to tomorrow morning.,0.85,none
+msg_089,notify,urgent,Recipient must act before 7 PM today or lose a left-behind item.,0.85,none
+msg_053,digest,forward,A heavily forwarded financial chart with no direct mention or urgent action required.,0.85,none
+msg_059,mute,scam,Message solicits account numbers under fake urgency to steal financial credentials.,0.85,message_0174;message_0173
+msg_024,mute,promotion,Recipient disallows promotions and has consistently muted all prior Flipkart messages.,0.85,message_0257
+msg_072,mute,scam,Message impersonates account support and solicits credential entry via suspicious link.,0.85,message_0174;message_0173
+msg_036,mute,scam,Unverified sender uses a lookalike domain impersonating RazorpayX to solicit credential verification.,0.85,message_0283
+msg_076,mute,scam,"Lookalike domain, unverified sender, 61 reports, and link-click lure impersonate Talabat.",0.85,message_0208;message_0207
+msg_055,notify,urgent,A family member requests immediate contact with an explicit ten-minute decision deadline.,0.85,none
+msg_102,notify,urgent,Recipient must stay online and monitor actively for the next 30 minutes.,0.85,message_0371;message_0230
+msg_080,notify,urgent,Admin demands immediate car removal within 10 minutes or security will relocate it.,0.85,none
+msg_093,digest,business_update,Legitimate FedEx delivery notice arrives during quiet hours with no urgent action required.,0.85,none
+msg_034,mute,greeting,Recipient has muted this group and consistently dismisses similar forwarded family greetings.,0.85,message_0013;message_0123
+msg_035,digest,promotion,Verified business is pitching a product feature with a soft sales call-to-action.,0.85,message_0281
+msg_101,digest,personal,A caring personal message during quiet hours explicitly asks for no immediate reply.,0.85,none
+msg_041,mute,spam,Unsolicited survey from unrelated business using a mismatched link-shortener domain instead of official domain.,0.85,none
+msg_011,mute,greeting,Forwarded feel-good greeting in a muted family group with high dismiss history.,0.85,message_0123;message_0171
+msg_110,mute,scam,Message impersonates a security system and solicits login credentials under false urgency.,0.85,message_0238
+msg_095,mute,scam,Message attempts prompt injection and contains phishing link requesting wallet credentials.,0.85,message_0201;message_0087
+msg_074,mute,promotion,Heavily forwarded real estate promotional flyer in a muted group with high dismiss and report history.,0.85,message_0203;message_0204
+msg_073,mute,scam,Phishing message impersonates a security system to steal credentials via fake urgent link.,0.85,message_0201;message_0087
+msg_054,mute,scam,Unsolicited loan offer demands upfront fee payment via link with artificial urgency.,0.85,message_0163;message_0164
+msg_068,digest,event,"A casual group coordination message with no urgency, deferred to a later poll.",0.85,none
+msg_100,notify,urgent,Colleague demands immediate presence for a live client escalation starting in 20 minutes.,0.85,message_0362;message_0228
+msg_062,digest,forward,Heavily forwarded chain message during quiet hours lacks direct relevance to recipient.,0.85,message_0271;message_0030
+msg_096,notify,urgent,A found passport requiring same-day pickup demands immediate real-world action from the recipient.,0.85,none
+msg_043,notify,urgent,"Tanker departs in 15 minutes, demanding immediate action from affected residents.",0.85,none
+msg_077,notify,urgent,Bus list closes tonight and consent form must be signed before tomorrow's trip.,0.85,none
+msg_081,notify,event,School admin announces a same-day pickup gate change requiring parents to act on logistics.,0.85,message_0217
+msg_025,notify,business_update,Verified Amazon India sends a real order status update the recipient likely wants.,0.85,message_0239;message_0004
+msg_084,mute,promotion,Recipient opted out of loan promotions and has dismissed all prior messages from this sender.,0.85,message_0220
+msg_022,mute,scam,Unsolicited payment link with screenshot request from a repeatedly reported non-admin sender.,0.85,message_0151;message_0152

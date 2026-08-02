@@ -1,0 +1,146 @@
+# Lexicons and lookalike-domain rules for the T0 safety tier and the content
+# feature tier. Kept in YAML, not inline regex, so they're reviewable and
+# versioned independently of code. Matching is case-insensitive substring
+# matching against message_text -- see router/features.py.
+
+scam_keywords:
+  - "you have won"
+  - "claim your prize"
+  - "urgent action required"
+  - "your account has been suspended"
+  - "act now or lose access"
+  - "congratulations you have been selected"
+  - "click the link below to claim"
+  - "your account will be permanently closed"
+  - "you are the lucky winner"
+  - "verify to avoid suspension"
+
+phishing_keywords:
+  - "verify your account"
+  - "confirm your identity"
+  - "update your payment information"
+  - "unusual activity detected"
+  - "your account has been locked"
+  - "click here to verify"
+  - "reset your password immediately"
+  - "security alert"
+  - "suspicious login attempt"
+
+credential_request_keywords:
+  - "enter your password"
+  - "enter your pin"
+  - "one time password"
+  - "share your otp"
+  - "cvv"
+  - "card number"
+  - "social security number"
+  - "bank account number"
+  - "login credentials"
+  - "confirm your card details"
+
+payment_lure_keywords:
+  - "wire transfer"
+  - "send payment to"
+  - "gift card"
+  - "processing fee"
+  - "advance fee"
+  - "claim your refund"
+  - "pay now to avoid"
+  - "urgent payment required"
+  - "outstanding balance due"
+  - "pay a small fee"
+
+urgency_keywords:
+  - "act now"
+  - "immediately"
+  - "urgent"
+  - "final notice"
+  - "last chance"
+  - "expires today"
+  - "within 24 hours"
+  - "respond asap"
+  - "do not ignore"
+  - "time sensitive"
+
+promo_keywords:
+  - "% off"
+  - "discount"
+  - "sale"
+  - "limited time"
+  - "free shipping"
+  - "buy one get one"
+  - "exclusive offer"
+  - "flash sale"
+  - "special deal"
+
+chain_forward_phrases:
+  - "forward this to"
+  - "send to 10 friends"
+  - "share with everyone"
+  - "forward to all your contacts"
+  - "pass this along"
+  - "send this to everyone you know"
+
+# Legitimate bulk-marketing convention (often legally required), used as negative
+# evidence against a T0 scam/phishing/lookalike-domain false positive -- see
+# tiers.py's negative-evidence guard.
+unsubscribe_keywords:
+  - "unsubscribe"
+  - "opt out"
+  - "opt-out"
+  - "reply stop"
+  - "stop to unsubscribe"
+
+# Explicit sender-stated de-escalation, used by T1 to suppress an otherwise-notify
+# verdict -- see tiers.py.
+de_escalation_keywords:
+  - "nothing urgent"
+  - "no rush"
+  - "not urgent"
+  - "no hurry"
+  - "whenever you"
+  - "whenever you're free"
+  - "talk tomorrow"
+  - "call you back"
+  - "no pressure"
+
+# T0 negative-evidence guard (tiers.py): platform-side facts -- not attacker-
+# controlled message content -- that count against a soft signal being real
+# fraud, regardless of whether the message is marketing, transactional, or a
+# survey. See tiers.py's _t0_negative_evidence() for how these combine.
+negative_evidence:
+  # More than this many user reports against the business in 30 days is a
+  # meaningful signal on its own, independent of any single message's content.
+  low_report_threshold: 10
+  # Known WhatsApp-ecosystem messaging/business-tooling domains -- NOT a general
+  # shortener allowlist. Public shorteners (bit.ly, tinyurl, ...) are exactly
+  # what scammers also use freely, so they don't belong here.
+  legitimate_shortener_domains:
+    - "wa.me"
+    - "wame.pro"
+    - "api.whatsapp.com"
+
+lookalike_domain:
+  # Suspicious TLDs commonly used for throwaway phishing infrastructure.
+  suspicious_tlds:
+    - ".xyz"
+    - ".top"
+    - ".click"
+    - ".info"
+    - ".support"
+    - ".win"
+    - ".loan"
+  # Well-known brand tokens: if one shows up inside the domain a business
+  # actually sent from, and that domain isn't the business's official one,
+  # it reads as impersonation rather than coincidence.
+  brand_keywords:
+    - "paypal"
+    - "amazon"
+    - "bank"
+    - "apple"
+    - "google"
+    - "microsoft"
+    - "netflix"
+    - "visa"
+    - "mastercard"
+    - "irs"

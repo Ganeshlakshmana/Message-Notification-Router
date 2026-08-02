@@ -1,0 +1,2 @@
+user_id,business_id,why_user_knows_account,last_activity_at,allows_promotions,promotions_opted_out_at,activity_count_180d,messages_opened_30d,messages_dismissed_30d,messages_replied_30d,last_reply_at
+u_demo_1,biz_demo_trusted,frequent_customer,2025-12-01 10:00,1,,12,10,1,3,2025-12-01 10:05

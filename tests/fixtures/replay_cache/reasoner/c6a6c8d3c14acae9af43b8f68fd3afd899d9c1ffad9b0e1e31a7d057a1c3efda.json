@@ -1,0 +1,1 @@
+{"message_id": "demo_msg_003", "action": "notify", "message_type": "business_update", "reason": "Recipient needs this ticket confirmation to attend tonight's booked cinema show.", "confidence": null, "evidence_message_ids": [], "tier": "model"}

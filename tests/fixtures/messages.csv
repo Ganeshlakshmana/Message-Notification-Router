@@ -1,0 +1,8 @@
+message_id,user_id,conversation_type,group_id,business_id,sender_user_id,created_at,message_text,media_type,media_id,forwarded_count
+demo_msg_001,u_demo_1,personal,,,u_demo_2,2026-01-05 10:00,"Hey, just checking in, how's the new apartment working out? No rush, whenever you get a chance to chat.",,,0
+demo_msg_002,u_demo_1,group,group_demo_1,,u_demo_2,2026-01-05 11:00,@u_demo_1 can you grab the keys from the front desk before 6? Locksmith is coming and I won't be back in time.,,,0
+demo_msg_003,u_demo_1,business,,biz_demo_trusted,,2026-01-05 12:00,Your tickets for tonight's 8:15 PM show are confirmed. Show this message at the counter.,image,demo_img_001,0
+demo_msg_004,u_demo_1,personal,,,u_demo_2,2026-01-05 13:00,,voice,demo_vn_001,0
+demo_msg_005,u_demo_1,business,,biz_demo_scam,,2026-01-05 14:00,Your account access will be suspended today. Please share your OTP here to keep your account active.,,,0
+demo_msg_006,u_demo_1,business,,biz_demo_trusted,,2026-01-05 15:00,"There's a small booking convenience charge -- pay a small fee at the counter when you collect your tickets, same as always. Reply STOP to opt out of these updates.",,,0
+demo_msg_007,u_demo_1,business,,biz_demo_newcomer,,2026-01-05 16:00,"Your loan of Rs 25,000 is approved. Pay the processing fee today to release the amount before the offer window closes.",,,0

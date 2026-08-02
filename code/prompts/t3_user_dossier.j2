@@ -1,0 +1,56 @@
+## Recipient
+{% if recipient %}
+do_not_disturb_window={{ recipient.do_not_disturb_window }}, messages_opened_30d={{ recipient.messages_opened_30d }}, messages_replied_30d={{ recipient.messages_replied_30d }}, notifications_dismissed_30d={{ recipient.notifications_dismissed_30d }}, messages_reported_30d={{ recipient.messages_reported_30d }}
+{% else %}
+no profile on file
+{% endif %}
+
+## Sender / business context
+conversation_type={{ message.conversation_type }}, forwarded_count={{ message.forwarded_count }}
+{% if business %}
+business: display_name={{ business.display_name|pyrepr }}, verified={{ business.verified }}, account_age_days={{ business.account_age_days }}, user_reports_30d={{ business.user_reports_30d }}, official_domain={{ business.official_domain|pyrepr }}, domain_used_by_sender={{ business.domain_used_by_sender|pyrepr }}
+{% if relationship %}
+relationship_status={{ relationship.status.value }}
+{% if relationship.record %}
+why_user_knows_account={{ relationship.record.why_user_knows_account }}, allows_promotions={{ relationship.record.allows_promotions }}, activity_count_180d={{ relationship.record.activity_count_180d }}
+{% endif %}
+{% endif %}
+{% endif %}
+{% if sender %}
+sender profile: messages_reported_30d={{ sender.messages_reported_30d }}
+{% endif %}
+
+## Conversation state
+{% if group %}
+group_type={{ group.group_type }}, member_count={{ group.member_count }}
+{% endif %}
+{% if membership %}
+recipient role={{ membership.role }}, group_muted_by_recipient={{ membership.group_muted_by_user }}
+{% endif %}
+{% if sender_membership %}
+sender role={{ sender_membership.role }}
+{% endif %}
+
+## Deterministic features
+relationship: {{ features.relationship }}
+engagement: {{ features.engagement }}
+business: {{ features.business }}
+temporal: {{ features.temporal }}
+content: {{ features.content }}
+
+## Evidence candidates
+{% if evidence %}
+{% for candidate in evidence %}
+- {{ candidate.message_id }}: outcome={{ candidate.outcome }}, score={{ candidate.score|fmt2 }}
+{% endfor %}
+{% else %}
+none
+{% endif %}
+
+## Message
+media_type={{ message.media_type or 'text' }}
+{% if message.message_text is not none %}
+{{ message.message_text.render() }}
+{%- else %}
+(no text content -- image or voice message; no OCR/transcript available)
+{%- endif %}

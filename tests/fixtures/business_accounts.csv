@@ -1,0 +1,4 @@
+business_id,display_name,brand_name,category,verified,official_domain,domain_used_by_sender,account_age_days,messages_sent_30d,user_reports_30d,domain_used_by_sender_age_days
+biz_demo_scam,Horizon Bank Alerts,Horizon Bank,banking,0,horizonbank.com,horizonbank-verify-secure.com,15,200,42,10
+biz_demo_trusted,City Cinemas,City Cinemas,entertainment,1,citycinemas.example,wa.me,1800,300,3,1800
+biz_demo_newcomer,QuickCash Loans,QuickCash,finance,0,quickcashloans.com,quickcashloans.com,20,50,8,20

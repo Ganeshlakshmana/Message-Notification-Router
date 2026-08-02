@@ -1,0 +1,1 @@
+{"message_id": "demo_msg_004", "action": "notify", "message_type": "personal", "reason": "A known contact sent a brief personal voice note requesting a callback.", "confidence": null, "evidence_message_ids": [], "tier": "model"}

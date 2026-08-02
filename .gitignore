@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.cache/
+code.zip
+.cache_backup_*/

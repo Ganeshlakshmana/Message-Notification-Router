@@ -1,0 +1,1 @@
+{"message_id": "demo_msg_002", "action": "notify", "message_type": "urgent", "reason": "Family admin directly mentions recipient with a time-bound task requiring immediate action.", "confidence": null, "evidence_message_ids": [], "tier": "model"}

@@ -1,0 +1,3 @@
+message_id,user_id,conversation_type,group_id,business_id,sender_user_id,created_at,message_text,media_type,media_id,forwarded_count
+message_d001,u_demo_1,business,,biz_demo_trusted,,2025-12-20 18:00,Your tickets for last week's show are confirmed. Show this message at the counter.,,,0
+message_d002,u_demo_1,business,,biz_demo_trusted,,2025-12-10 12:00,Reminder: your loyalty points are about to expire. Redeem them before month end.,,,0

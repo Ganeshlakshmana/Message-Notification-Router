@@ -1,0 +1,6 @@
+anthropic>=0.111.0
+pyyaml>=6.0
+python-dotenv>=1.0
+faster-whisper>=1.0
+jinja2>=3.0  # renders prompts/t3_user_dossier.j2 (router/prompts.py)
+pytest>=8.0  # dev only: eval/test_leakage.py

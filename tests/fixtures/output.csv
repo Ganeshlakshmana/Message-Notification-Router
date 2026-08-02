@@ -1,0 +1,8 @@
+message_id,action,message_type,reason,confidence,evidence_message_ids
+demo_msg_001,digest,personal,First-contact personal check-in with no urgency explicitly invites a non-immediate reply.,0.85,none
+demo_msg_002,notify,urgent,Family admin directly mentions recipient with a time-bound task requiring immediate action.,0.85,none
+demo_msg_003,notify,business_update,Recipient needs this ticket confirmation to attend tonight's booked cinema show.,0.85,none
+demo_msg_004,notify,personal,A known contact sent a brief personal voice note requesting a callback.,0.85,none
+demo_msg_005,mute,scam,"The message asks for credentials or account details, a pattern associated with takeover attempts.",0.9,none
+demo_msg_006,digest,business_update,Routine fee reminder from a known cinema with no immediate action required.,0.85,none
+demo_msg_007,mute,spam,The message requests payment from a sender with no prior relationship on file.,0.9,none
