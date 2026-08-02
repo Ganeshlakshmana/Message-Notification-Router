@@ -1,8 +1,57 @@
-.env
+﻿# Python artifacts
+*.py[cod]
+*$py.class
 __pycache__/
-*.pyc
+.pytest_cache/
+.mypy_cache/
+.pytype/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+eggs/
+parts/
+*.egg-info/
+.installed.cfg
+*.egg
+*.log
+
+# Virtual environments
 .venv/
 venv/
-.cache/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local config
+.env
+.env.*
+*.local
+
+# Generated archives and package artifacts
 code.zip
+*.tar.gz
+*.zip
+
+# Caches and temp files
+.cache/
 .cache_backup_*/
+npm-debug.log*
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter
+.ipynb_checkpoints/

@@ -1,130 +1,127 @@
-# HackerRank Orchestrate
+# Message Notification Router
 
-Starter repository for the **HackerRank Orchestrate** 24-hour hackathon.
+This repository contains a complete implementation for the HackerRank Orchestrate challenge: routing WhatsApp messages into `notify`, `digest`, or `mute` actions.
 
-## Message Notification Router
+The system is designed to make contextual and personalized routing decisions using multimodal inputs, structured metadata, and historical interaction traces. It combines deterministic safety rules, configurable reasoning logic, and challenge-aligned output formatting.
 
-Build an AI-powered system for WhatsApp that decides which messages deserve immediate attention, which should wait, and which should be muted.
-
-The system must reason over multimodal messages, including text messages, image posters/screenshots, and voice notes.
-
-WhatsApp is noisy. A user can receive family chats, society notices, school updates, co-worker messages, business account promotions, image posters, voice notes, and scams in the same message stream. Treating every message the same creates two bad outcomes: important messages get missed, and unwanted or risky messages interrupt the user.
-
-Read [`problem_statement.md`](./problem_statement.md) for the full task spec, input/output schema, allowed values, and submission format.
-
----
-
-## Repository Layout
+## Repository Structure
 
 ```text
 .
-├── AGENTS.md                         # Rules for AI coding tools + transcript logging
-├── problem_statement.md              # Full challenge statement
-├── README.md                         # You are here
-└── dataset/
-    ├── messages.csv                  # Messages to route
-    ├── output.csv                    # Blank submission template
-    ├── sample_messages.csv           # Solved examples
-    ├── users.csv                     # User notification behavior
-    ├── groups.csv                    # Group metadata
-    ├── group_members.csv             # User-group relationships
-    ├── business_accounts.csv         # Business sender metadata
-    ├── user_business_history.csv     # User-business history
-    ├── message_history.csv           # Historical messages
-    ├── message_events.csv            # User reactions to historical messages
-    ├── images.csv                    # Image IDs and media file paths
-    ├── voice_notes.csv               # Voice note IDs and media file paths
-    ├── daily_notification_summary.csv
-    └── media/
-        ├── images/
-        └── audio/
+├── AGENTS.md
+├── README.md
+├── problem_statement.md
+├── dataset/
+│   ├── business_accounts.csv
+│   ├── daily_notification_summary.csv
+│   ├── group_members.csv
+│   ├── groups.csv
+│   ├── images.csv
+│   ├── message_events.csv
+│   ├── message_history.csv
+│   ├── messages.csv
+│   ├── output.csv
+│   ├── sample_messages.csv
+│   ├── user_business_history.csv
+│   ├── users.csv
+│   ├── voice_notes.csv
+│   └── media/
+│       ├── audio/
+│       └── images/
+└── code/
+    ├── ARCHITECTURE.md
+    ├── DECISIONS.md
+    ├── EVALUATION.md
+    ├── main.py
+    ├── requirements.txt
+    ├── run.py
+    ├── config/
+    ├── docs/
+    ├── eval/
+    ├── prompts/
+    └── router/
 ```
 
----
+## Output Contract
 
-## What You Need to Build
+The submission must produce `dataset/output.csv` with exactly one prediction row for every `message_id` in `dataset/messages.csv`.
 
-For every row in `dataset/messages.csv`, produce one row in `output.csv` with:
+Required columns:
 
-| Column | Meaning |
-|---|---|
-| `message_id` | Incoming message ID |
-| `action` | One of `notify`, `digest`, or `mute` |
-| `message_type` | Best-fit message category |
-| `reason` | Short human-readable explanation |
-| `confidence` | Number from `0` to `1` |
-| `evidence_message_ids` | Historical message IDs used as evidence; write `none` if there is no useful evidence |
+- `message_id`
+- `action` — one of `notify`, `digest`, or `mute`
+- `message_type`
+- `reason`
+- `confidence`
+- `evidence_message_ids`
 
-Your system should make personalized decisions using the provided message, user, group, business, media, and historical interaction data.
-For image and voice-note messages, `images.csv` and `voice_notes.csv` only provide file paths; your system should inspect the media files themselves.
+If no relevant historical evidence exists, use `none` for `evidence_message_ids`.
 
----
+## Setup
 
-## Suggested Workflow
+Install Python dependencies from the repository root:
 
-1. Inspect `dataset/sample_messages.csv` to understand the expected output format.
-2. Load `dataset/messages.csv` and all relevant context files.
-3. Build your routing system using any approach: LLMs, retrieval, rules, classifiers, agents, or hybrids.
-4. Write predictions to `output.csv`.
-5. Evaluate your approach on the solved sample rows before submitting.
+```powershell
+cd code
+python -m pip install -r requirements.txt
+```
 
-You may use any language or runtime. Python, JavaScript, and TypeScript are all reasonable choices.
+Configure any API credentials through environment variables only. Do not commit secrets.
 
----
+## Running the Solution
 
-## Requirements
+From the `code/` directory, run:
 
-Your solution must:
+```powershell
+cd code
+python run.py route
+python run.py validate
+python run.py eval --tiers full --errors
+python run.py explain --message-id <message_id>
+python run.py demo
+```
 
-- be runnable from the terminal
-- read the provided files from `dataset/`
-- produce a valid `output.csv`
-- include one prediction for every `message_id` in `dataset/messages.csv`
-- not use organizer-only files or hardcoded labels
+- `route` executes the full pipeline and writes `dataset/output.csv`.
+- `validate` confirms the output matches the challenge contract.
+- `eval --tiers full --errors` evaluates predictions and reports sample errors.
+- `explain` generates a decision trace for a single message.
+- `demo` runs an offline replay using cached fixtures.
 
-If you use API keys or secrets, read them from environment variables. Never hardcode secrets in the repo.
+## Testing
 
----
+Execute the test suite from `code/`:
 
-## Evaluation
+```powershell
+pytest
+```
 
-Your `output.csv` will be compared against hidden ground-truth labels.
+For deterministic validation without live model access:
 
-The scoring will consider:
+```powershell
+python run.py eval --tiers rules
+pytest -m "not live"
+```
 
-- correctness of `action`
-- correctness of `message_type`
-- usefulness and consistency of `reason`
-- whether `evidence_message_ids` point to relevant historical messages
-- reasonable confidence calibration
+## Architecture and Design Notes
 
-Strong systems will combine retrieval, structured metadata, behavioral history, safety checks, OCR/ASR handling, and contextual reasoning.
+- `code/ARCHITECTURE.md` describes the routing pipeline, tiered decision flow, and safety constraints.
+- `code/DECISIONS.md` captures design trade-offs and implementation rationale.
+- `code/EVALUATION.md` documents metrics, calibration, and error analysis.
 
----
+## Submission Checklist
 
-## Chat Transcript Logging
+- `dataset/output.csv` contains one row per `message_id`.
+- Output columns are in the required order and exact format.
+- Execution is reproducible from the terminal.
+- No organizer-only labels or secret values are hardcoded.
+- Chat transcript logging remains available via `AGENTS.md`.
 
-This repo includes an [`AGENTS.md`](./AGENTS.md) file for AI coding tools. It asks compatible tools to append conversation summaries to:
+## Notes for Reviewers
 
-| Platform | Path |
-|---|---|
-| macOS / Linux | `$HOME/hackerrank_orchestrate_august26/log.txt` |
-| Windows | `%USERPROFILE%\hackerrank_orchestrate_august26\log.txt` |
+This repository separates evaluation data from implementation logic:
 
-Upload this log as your chat transcript at submission time. Do not paste secrets into the chat.
+- `dataset/` contains participant-facing input files and submission output.
+- `code/` contains the runnable router implementation, evaluation harness, and configuration.
+- `AGENTS.md` defines the chat transcript logging protocol.
 
----
-
-## Submission
-
-Submit the following files as instructed by HackerRank:
-
-1. **Code zip**: full runnable solution, prompts/configs, README, and any evaluation files.
-2. **Predictions CSV**: final `output.csv` for all rows in `dataset/messages.csv`.
-3. **Chat transcript**: the `log.txt` described above.
-
-Before submitting, confirm:
-
-- `output.csv` has one row per row in `dataset/messages.csv`.
-- `output.csv` has the exact required columns in the exact required order.
-- Your runnable code and setup instructions are included in `code.zip`.
+For full challenge details, see `problem_statement.md`.
